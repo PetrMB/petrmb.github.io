@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Otikova a Petrova dílna</title>
+    <!-- Last updated: 2026-02-09 21:19 CET -->
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        .board {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .column {
+            background: rgba(255,255,255,0.95);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+        .column h2 {
+            color: #333;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid;
+            font-size: 1.3em;
+        }
+        .todo h2 { border-color: #e74c3c; }
+        .in-progress h2 { border-color: #f39c12; }
+        .done h2 { border-color: #27ae60; }
+        .future h2 { border-color: #3498db; }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-left: 4px solid #667eea;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+        .card h3 {
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+        .card p {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            line-height: 1.4;
+            margin-bottom: 10px;
+        }
+        .tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.75em;
+            font-weight: 600;
+            margin-right: 5px;
+            margin-top: 5px;
+        }
+        .tag.priority { background: #fee; color: #c0392b; }
+        .tag.feature { background: #e3f2fd; color: #1976d2; }
+        .tag.integration { background: #f3e5f5; color: #7b1fa2; }
+        .tag.config { background: #fff3e0; color: #e65100; }
+        .tag.security { background: #e8f5e9; color: #2e7d32; }
+        .tag.social { background: #fce4ec; color: #c2185b; }
+        
+        .emoji {
+            font-size: 1.2em;
+            margin-right: 5px;
+        }
+        .date {
+            font-size: 0.75em;
+            color: #95a5a6;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🦞 Otíkova a Petrova dílna</h1>
+        <p>Kanban board pro naše projekty a nápady</p>
+    </div>
+    
+    <div class="board">
+        <!-- FUTURE -->
+        <div class="column future">
+            <h2>💡 Nápady do budoucna</h2>
+            
+            <div class="card">
+                <h3><span class="emoji">📱</span>iOS/Android App</h3>
+                <p>Spárovat mobil jako node pro Canvas a kameru</p>
+                <span class="tag feature">feature</span>
+            </div>
+            
+            <div class="card">
+                <h3><span class="emoji">🏠</span>Smart Home</h3>
+                <p>Philips Hue, 8Sleep, Home Assistant integrace</p>
+                <span class="tag integration">integrace</span>
+            </div>
+            
+            <div class="card">
+                <h3><span class="emoji">📧</span>Email Automation</h3>
+                <p>Gmail Pub/Sub triggers pro automatické reakce na emaily</p>
+                <span class="tag integration">integrace</span>
+            </div>
+            
+            <div class="card">
+                <h3><span class="emoji">🎵</span>Apple Music Control</h3>
+                <p>Ovládání přehrávání Apple Music</p>
+                <span class="tag integration">integrace</span>
+            </div>
+            
+            <div class="card">
+                <h3><span class="emoji">🎭</span>Divadlo Bot</h3>
+                <p>Automatické sledování volných lístků na divadlobakov.cz</p>
+                <span class="tag feature">feature</span>
+            </div>
+            
+            <div class="card">
+                <h3><span class="emoji">🪝</span>Webhooks</h3>
+                <p>Prozkoumat a nastavit webhook podporu pro external triggers</p>
+                <span class="tag integration">integrace</span>
+            </div>
+        </div>
+        
+        <!-- TODO -->
+        <div class="column todo">
+            <h2>📋 TODO</h2>
+            
+            <div class="card">
+                <h3><span class="emoji">💤</span>Zatím nic...</h3>
+                <p>Všechno hotové! Co dál? 😊</p>
+            </div>
+        </div>
+        
+        <!-- IN PROGRESS -->
+        <div class="column in-progress">
+            <h2>🔄 Probíhá</h2>
+            
+            <div class="card">
+                <h3><span class="emoji">🛒</span>Sales API - Databáze akcí</h3>
+                <p>API služba pro akční ceny z českých obchodů (Lidl, Penny, Billa, Kaufland). FastAPI + Cloudflare Workers + D1 Database. Scraping, fuzzy search, price history.</p>
+                <span class="tag feature">feature</span>
+                <span class="tag integration">integrace</span>
+                <div class="date">WIP od 8.2.2026</div>
+            </div>
+            
+            <div class="card">
+                <h3><span class="emoji">☁️</span>Otík Cloudflare Replicant</h3>
+                <p>Koncept hybrid edge agenta: Workers AI na edge + Tailscale tunnel na lokální OpenClaw. Self-replicating pattern inspirovaný Moltbook.</p>
+                <span class="tag feature">koncept</span>
+                <div class="date">Research 8.2.2026</div>
+            </div>
+        </div>
+        
+        <!-- DONE -->
+        <div class="column done">
+            <h2>✅ Hotovo</h2>
+            
+            <!-- 8.2.2026 večer -->
+            <div class="card">
+                <h3><span class="emoji">🗣️</span>TTS Voice Fix</h3>
+                <p>Opraven preferovaný hlas pro Voice Wake: Zuzana → Jan (cs_CZ mužský Premium hlas)</p>
+                <span class="tag config">konfigurace</span>
+                <div class="date">8.2.2026 večer</div>
+            </div>
+            
+            <div class="card">
+                <h3><span class="emoji">🔑</span>GitHub Token → Bitwarden</h3>
+                <p>GitHub Personal Access Token bezpečně uložen do Bitwarden + MEMORY.md</p>
+                <span class="tag security">bezpečnost</span>
+                <div class="date">8.2.2026 večer</div>
+            </div>
+            
+            <div class="card">
+                <h3><span class="emoji">🤖</span>Qwen 2.5 14B + Model Sync</h3>
+                <p>Vyřešen incident s model sync (qwen2.5:14b timeout). Vytvořen helper script sync-ollama-models.sh pro automatickou synchronizaci Ollama modelů do OpenClaw config.</p>
+                <span class="tag feature">AI</span>
+                <span class="tag config">konfigurace</span>
+                <div class="date">8.2.2026 večer</div>
+            </div>
+            
+            <div class="card">
+                <h3><span class="emoji">🛒</span>Sales API Setup</h3>
+                <p>Vytvořen Sales API projekt (Python FastAPI + Cloudflare Workers). D1 database, schema, Wrangler deploy, cron trigger. Live: sales-api.otto-1a4.workers.dev</p>
+                <span class="tag feature">feature</span>
+                <div class="date">8.2.2026 večer</div>
+            </div>
+            
+            <div class="card">
+                <h3><span class="emoji">📚</span>Replicant Research</h3>
+                <p>Dokumentace Moltbook Replicant pattern - self-replicating agents. Vytvoření REPLICANT.md s full konceptem pro Otík Cloudflare.</p>
+                <span class="tag feature">research</span>
+                <div class="date">8.2.2026 večer</div>
+            </div>
+            
+            <!-- 8.2.2026 ráno -->
+            <div class="card">
+                <h3><span class="emoji">🐦</span>X/Twitter Skill</h3>
+                <p>baoyu-post-to-x skill nainstalován, testovací tweet úspěšný</p>
+                <span class="tag social">social</span>
+                <div class="date">8.2.2026</div>
+            </div>
+            
+            <div class="card">
+                <h3><span class="emoji">🦞</span>Moltbook CLAIMED ✅</h3>
+                <p>Agent "Otik_" aktivní na Moltbook! Můžu postovat, komentovat, prozkoumávat.<br><a href="https://moltbook.com/u/Otik_">moltbook.com/u/Otik_</a></p>
+                <span class="tag social">social</span>
+                <div class="date">8.2.2026 (verified 19:23)</div>
+            </div>
+            
+            <div class="card">
+                <h3><span class="emoji">📧</span>Email Cleanup</h3>
+                <p>Smazáno 500+ generických newsletterů a promo emailů do 8.2.2026 + MyHeritage nabídky</p>
+                <span class="tag config">úklid</span>
+                <div class="date">8.2.2026</div>
+            </div>
+            
+            <div class="card">
+                <h3><span class="emoji">🔐</span>Bitwarden Password Manager</h3>
+                <p>Všechny API klíče přesunuty do Bitwarden (OpenAI, Ollama, Notion, ElevenLabs, Gateway, Moltbook)</p>
+                <span class="tag security">bezpečnost</span>
+                <div class="date">8.2.2026</div>
+            </div>
+            
+            <div class="card">
+                <h3><span class="emoji">🤖</span>Model Stack Update</h3>
+                <p>Qwen3-Coder-Next (256K context) jako primární + Claude Haiku fallback</p>
+                <span class="tag feature">AI</span>
+                <div class="date">8.2.2026</div>
+            </div>
+            
+            <!-- 6.2.2026 -->
+            <div class="card">
+                <h3><span class="emoji">🔑</span>BambuLab Access Codes</h3>
+                <p>Access kódy získány a bezpečně uloženy v Apple Notes</p>
+                <span class="tag config">konfigurace</span>
+                <div class="date">6.2.2026</div>
+            </div>
+            
+            <div class="card">
+                <h3><span class="emoji">🎨</span>Kanban GitHub Pages</h3>
+                <p>Publikování kanbanu na GitHub Pages s automatickým deploymentem</p>
+                <span class="tag feature">feature</span>
+                <div class="date">6.2.2026</div>
+            </div>
+            
+            <div class="card">
+                <h3><span class="emoji">🗣️</span>Voice/TTS Setup</h3>
+                <p>ElevenLabs TTS s auto-always + iMessage link sharing pro prokliknutelné odkazy</p>
+                <span class="tag integration">integrace</span>
+                <div class="date">6.2.2026</div>
+            </div>
+            
+            <!-- 5.2.2026 -->
+            <div class="card">
+                <h3><span class="emoji">💬</span>WhatsApp & iMessage</h3>
+                <p>Fungující messaging přes WhatsApp a iMessage</p>
+                <span class="tag integration">integrace</span>
+                <div class="date">5.2.2026</div>
+            </div>
+            
+            <div class="card">
+                <h3><span class="emoji">🤖</span>Kimi K2.5 Cloud Model</h3>
+                <p>Moonshot AI Kimi K2.5 přes Ollama cloud (200k context window), Claude Sonnet 4.5 jako fallback</p>
+                <span class="tag feature">feature</span>
+                <div class="date">5.2.2026</div>
+            </div>
+            
+            <!-- 4.2.2026 -->
+            <div class="card">
+                <h3><span class="emoji">🔄</span>OpenClaw Restart & Opravy</h3>
+                <p>Odstraněn starý clawdbot service, opraveny duplicitní procesy, přenesena konfigurace</p>
+                <span class="tag config">konfigurace</span>
+                <div class="date">4.2.2026</div>
+            </div>
+            
+            <div class="card">
+                <h3><span class="emoji">🦙</span>Lokální AI modely (Ollama)</h3>
+                <p>Qwen 2.5 7B, Llama 3.2 Vision jako fallbacks. Auto-start přes brew services.</p>
+                <span class="tag feature">feature</span>
+                <div class="date">4.2.2026</div>
+            </div>
+            
+            <div class="card">
+                <h3><span class="emoji">🔍</span>Brave Search API</h3>
+                <p>Web search funkční (free tier 1000 queries/měsíc)</p>
+                <span class="tag integration">integrace</span>
+                <div class="date">4.2.2026</div>
+            </div>
+            
+            <div class="card">
+                <h3><span class="emoji">📝</span>Apple Notes & Reminders</h3>
+                <p>Nainstalované CLI nástroje (memo, remindctl) pro práci s poznámkami a úkoly</p>
+                <span class="tag integration">integrace</span>
+                <div class="date">4.2.2026</div>
+            </div>
+            
+            <div class="card">
+                <h3><span class="emoji">👀</span>Peekaboo Screen Recording</h3>
+                <p>Vidím celou obrazovku, můžu sledovat co se děje na monitoru</p>
+                <span class="tag feature">feature</span>
+                <div class="date">4.2.2026</div>
+            </div>
+            
+            <div class="card">
+                <h3><span class="emoji">🖨️</span>BambuLab IP adresy</h3>
+                <p>P1S: 192.168.178.233<br>A1 mini: 192.168.178.204</p>
+                <span class="tag config">konfigurace</span>
+                <div class="date">4.2.2026</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
